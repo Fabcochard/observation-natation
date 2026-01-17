@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Observation Natation</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    background: linear-gradient(180deg, #1e3a8a 0%, #0c4a6e 100%);
+    min-height: 100vh;
+    padding: 15px;
+}
+
+button {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.header {
+    background: white;
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.header-title h1 {
+    text-align: center;
+    font-size: 24px;
+    color: #0ea5e9;
+    font-weight: 900;
+    margin-bottom: 15px;
+}
+
+.header-inputs {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 12px;
+}
+
+.input-group label {
+    font-weight: 700;
+    font-size: 13px;
+    color: #0e7490;
+    margin-bottom: 6px;
+    display: block;
+}
+
+.input-group input,
+.input-group select {
+    width: 100%;
+    padding: 10px;
+    font-size: 16px;
+    border-radius: 8px;
+    border: 2px solid #e0f2fe;
+}
+
+.legend {
+    background: white;
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 15px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+}
+
+.legend-items {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.legend-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    color: white;
+}
+
+.lanes-section {
+    background: white;
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.section-title {
+    font-size: 20px;
+    font-weight: 900;
+    color: #0e7490;
+    margin-bottom: 15px;
+}
+
+.lanes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px,1fr));
+    gap: 12px;
+}
+
+.lane-card {
+    background: #f0f9ff;
+    border: 2px solid #bae6fd;
+    border-radius: 10px;
+    padding: 12px;
+}
+
+.lane-number {
+    text-align: center;
+    font-weight: 900;
+    margin-bottom: 10px;
+    color: #0e7490;
+}
+
+.label {
+    font-size: 11px;
+    font-weight: 700;
+    margin: 8px 0 5px;
+}
+
+.btn-group {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 4px;
+}
+
+.btn-group.two {
+    grid-template-columns: repeat(2,1fr);
+}
+
+.btn {
+    padding: 8px;
+    font-size: 13px;
+    font-weight: 900;
+    border-radius: 6px;
+    border: 2px solid #cbd5e1;
+    background: white;
+}
+
+.btn.active.crawl { background:#0ea5e9; color:white; border-color:#0ea5e9; }
+.btn.active.dos   { background:#8b5cf6; color:white; border-color:#8b5cf6; }
+.btn.active.autre { background:#f59e0b; color:white; border-color:#f59e0b; }
+.btn.active.above { background:#10b981; color:white; border-color:#10b981; }
+.btn.active.below { background:#6366f1; color:white; border-color:#6366f1; }
+
+.rest-counter {
+    margin-top: 8px;
+    padding: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    background: #fef3c7;
+    border: 2px solid #fbbf24;
+    color: #92400e;
+    text-align: center;
+}
+
+.summary-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.summary-card {
+    background: white;
+    border-radius: 12px;
+    padding: 15px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+}
+
+.summary-card h3 {
+    font-size: 14px;
+    font-weight: 900;
+    color: #0e7490;
+    margin-bottom: 12px;
+}
+
+.stat-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid #e0f2fe;
+}
+
+.stat-row:last-child { border-bottom: none; }
+
+.stat-value {
+    font-size: 20px;
+    font-weight: 900;
+    color: #0ea5e9;
+}
+
+.big-stat {
+    margin-top: 10px;
+    padding: 15px;
+    border-radius: 8px;
+    background: linear-gradient(135deg,#0ea5e9,#06b6d4);
+    text-align: center;
+    color: white;
+}
+
+.big-stat-value {
+    font-size: 36px;
+    font-weight: 900;
+}
+
+.big-stat-label {
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.action-btn {
+    padding: 15px;
+    border-radius: 12px;
+    border: none;
+    font-size: 15px;
+    font-weight: 900;
+    color: white;
+}
+
+.btn-reset { background: linear-gradient(135deg,#ef4444,#dc2626); }
+.btn-save  { background: linear-gradient(135deg,#10b981,#059669); }
+
+@media (max-width:768px){
+    .header-inputs { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<div class="header">
+    <div class="header-title">
+        <h1>🏊‍♂️ Observation Natation 🏊‍♀️</h1>
+    </div>
+    <div class="header-inputs">
+        <div class="input-group">
+            <label>Observateur</label>
+            <input id="observer">
+        </div>
+        <div class="input-group">
+            <label>Nageur</label>
+            <input id="swimmer">
+        </div>
+        <div class="input-group">
+            <label>Type de départ</label>
+            <select id="start-type">
+                <option value="">—</option>
+                <option>Plongeon</option>
+                <option>Bouteille</option>
+                <option>Dans l'eau</option>
+            </select>
+        </div>
+    </div>
+</div>
+
+<div class="legend">
+    <div class="legend-items">
+        <div class="legend-item">
+            <div class="legend-icon" style="background:#0ea5e9">C</div>
+            <span>Crawl</span>
+        </div>
+        <div class="legend-item">
+            <div class="legend-icon" style="background:#8b5cf6">D</div>
+            <span>Dos</span>
+        </div>
+        <div class="legend-item">
+            <div class="legend-icon" style="background:#f59e0b">A</div>
+            <span>Autre</span>
+        </div>
+        <div class="legend-item">
+            <div class="legend-icon" style="background:#10b981">↑</div>
+            <span>Hors eau</span>
+        </div>
+        <div class="legend-item">
+            <div class="legend-icon" style="background:#6366f1">↓</div>
+            <span>Dans eau</span>
+        </div>
+    </div>
+</div>
+
+<div class="lanes-section">
+    <div class="section-title">🏊 Longueurs</div>
+    <div class="lanes-grid" id="grid"></div>
+</div>
+
+<div class="summary-section">
+    <div class="summary-card">
+        <h3>📊 Types de nage</h3>
+        <div class="stat-row"><span>Crawl</span><span id="c-crawl" class="stat-value">0</span></div>
+        <div class="stat-row"><span>Dos</span><span id="c-dos" class="stat-value">0</span></div>
+        <div class="stat-row"><span>Autre</span><span id="c-autre" class="stat-value">0</span></div>
+    </div>
+
+    <div class="summary-card">
+        <h3>💨 Respiration</h3>
+        <div class="stat-row"><span>Hors eau</span><span id="c-above" class="stat-value">0</span></div>
+        <div class="stat-row"><span>Dans eau</span><span id="c-below" class="stat-value">0</span></div>
+    </div>
+
+    <div class="summary-card">
+        <h3>⏸️ Arrêts & Distance</h3>
+        <div class="stat-row"><span>Arrêts totaux</span><span id="c-stops" class="stat-value">0</span></div>
+        <div class="big-stat">
+            <div id="c-dist" class="big-stat-value">0m</div>
+            <div class="big-stat-label">Distance parcourue</div>
+        </div>
+    </div>
+</div>
+
+<div class="actions">
+    <button class="action-btn btn-reset" onclick="resetForm()">🔄 Réinitialiser</button>
+    <button class="action-btn btn-save" onclick="saveData()">💾 Enregistrer</button>
+</div>
+
+</div>
+
+<script>
+var data = [];
+for (var i = 0; i < 20; i++) {
+    data[i] = {stroke: '', breath: '', stops: 0};
+}
+
+function createLanes() {
+    var grid = document.getElementById('grid');
+    if (!grid) return;
+    
+    for (var i = 0; i < 20; i++) {
+        var html = '<div class="lane-card">';
+        html += '<div class="lane-number">L' + (i + 1) + '</div>';
+        html += '<div class="label">Nage</div>';
+        html += '<div class="btn-group">';
+        html += '<button class="btn" onclick="setStroke(' + i + ',\'crawl\',this)">C</button>';
+        html += '<button class="btn" onclick="setStroke(' + i + ',\'dos\',this)">D</button>';
+        html += '<button class="btn" onclick="setStroke(' + i + ',\'autre\',this)">A</button>';
+        html += '</div>';
+        html += '<div class="label">Respiration</div>';
+        html += '<div class="btn-group two">';
+        html += '<button class="btn" onclick="setBreath(' + i + ',\'above\',this)">↑</button>';
+        html += '<button class="btn" onclick="setBreath(' + i + ',\'below\',this)">↓</button>';
+        html += '</div>';
+        html += '<div class="rest-counter" onclick="addStop(' + i + ')">';
+        html += 'Arrêts: <span id="stop-' + i + '">0</span>';
+        html += '</div>';
+        html += '</div>';
+        
+        grid.innerHTML += html;
+    }
+}
+
+function setStroke(index, type, button) {
+    var buttons = button.parentElement.getElementsByTagName('button');
+    for (var i = 0; i < buttons.length; i++) {
+        buttons[i].className = 'btn';
+    }
+    
+    if (data[index].stroke === type) {
+        data[index].stroke = '';
+    } else {
+        button.className = 'btn active ' + type;
+        data[index].stroke = type;
+    }
+    updateStats();
+}
+
+function setBreath(index, type, button) {
+    var buttons = button.parentElement.getElementsByTagName('button');
+    for (var i = 0; i < buttons.length; i++) {
+        buttons[i].className = 'btn';
+    }
+    
+    if (data[index].breath === type) {
+        data[index].breath = '';
+    } else {
+        button.className = 'btn active ' + type;
+        data[index].breath = type;
+    }
+    updateStats();
+}
+
+function addStop(index) {
+    data[index].stops++;
+    document.getElementById('stop-' + index).textContent = data[index].stops;
+    updateStats();
+}
+
+function updateStats() {
+    var crawl = 0, dos = 0, autre = 0, above = 0, below = 0, stops = 0;
+    
+    for (var i = 0; i < data.length; i++) {
+        if (data[i].stroke === 'crawl') crawl++;
+        if (data[i].stroke === 'dos') dos++;
+        if (data[i].stroke === 'autre') autre++;
+        if (data[i].breath === 'above') above++;
+        if (data[i].breath === 'below') below++;
+        stops += data[i].stops;
+    }
+    
+    document.getElementById('c-crawl').textContent = crawl;
+    document.getElementById('c-dos').textContent = dos;
+    document.getElementById('c-autre').textContent = autre;
+    document.getElementById('c-above').textContent = above;
+    document.getElementById('c-below').textContent = below;
+    document.getElementById('c-stops').textContent = stops;
+    
+    var total = crawl + dos + autre;
+    document.getElementById('c-dist').textContent = (total * 25) + 'm';
+}
+
+function saveData() {
+    var obs = document.getElementById('observer').value;
+    var swim = document.getElementById('swimmer').value;
+    
+    if (!obs || !swim) {
+        alert('⚠️ Veuillez renseigner les noms');
+        return;
+    }
+    
+    var obj = {
+        observateur: obs,
+        nageur: swim,
+        depart: document.getElementById('start-type').value,
+        longueurs: data,
+        date: new Date().toISOString()
+    };
+    
+    var json = JSON.stringify(obj, null, 2);
+    var blob = new Blob([json], {type: 'application/json'});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'natation_' + swim.replace(/\s+/g, '_') + '.json';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    
+    alert('✅ Enregistré !');
+}
+
+function resetForm() {
+    if (confirm('Réinitialiser ?')) {
+        location.reload();
+    }
+}
+
+// Lancer la création au chargement
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', createLanes);
+} else {
+    createLanes();
+}
+</script>
+</body>
+</html>
